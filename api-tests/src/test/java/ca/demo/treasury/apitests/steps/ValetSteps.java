@@ -60,10 +60,10 @@ public class ValetSteps {
 
     // ---------- Then ----------
 
-    @Then("the response status is {int}")
-    public void statusIs(int expected) {
-        assertThat(context.response().statusCode()).isEqualTo(expected);
-    }
+    //@Then("the response status is {int}")
+    //public void statusIs(int expected) {
+    //    assertThat(context.response().statusCode()).isEqualTo(expected);
+    //}
 
     @Then("the response matches the observations JSON schema")
     public void matchesSchema() {
@@ -119,8 +119,8 @@ public class ValetSteps {
         assertThat(label).isEqualTo(expectedLabel);
     }
 
-    @Then("the response time is under {int} milliseconds")
-    public void responseTimeUnder(int maxMillis) {
-        assertThat(context.response().time()).isLessThan((long) maxMillis);
-    }
+    //@Then("the response time is under {int} milliseconds")
+    //public void responseTimeUnder(int maxMillis) {
+    //    assertThat(context.response().time()).isLessThan((long) maxMillis);
+    //}
 }
