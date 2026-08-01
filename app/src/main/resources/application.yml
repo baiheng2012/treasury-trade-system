@@ -1,0 +1,30 @@
+# Application configuration (Spring Boot reads this at startup).
+spring:
+  application:
+    name: treasury-app
+
+  datasource:
+    # Oracle thin driver, connecting to the pluggable database FREEPDB1
+    url: jdbc:oracle:thin:@//localhost:1521/FREEPDB1
+    username: treasury
+    password: treasury_pw
+
+  jpa:
+    hibernate:
+      # "validate": Hibernate only CHECKS that entities match the tables.
+      # Schema changes are done by Flyway scripts, never by Hibernate.
+      ddl-auto: validate
+    open-in-view: false      # avoid lazy-loading in the web layer (best practice)
+    show-sql: false
+
+  flyway:
+    enabled: true            # run scripts in db/migration automatically at startup
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info   # only expose these actuator endpoints
+
+server:
+  port: 8080

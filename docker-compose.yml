@@ -1,0 +1,27 @@
+# Docker Compose file: starts a local Oracle Database Free instance for development.
+# Usage:  docker compose up -d      (start in background)
+#         docker compose logs -f    (watch logs, wait for "DATABASE IS READY TO USE!")
+#         docker compose down       (stop; data kept in the named volume)
+services:
+  oracle:
+    # Community-maintained image of Oracle Database Free (compatible with Oracle SQL / PL/SQL).
+    # "faststart" variant starts quicker by shipping a pre-initialized database.
+    image: gvenzl/oracle-free:23-slim-faststart
+    container_name: treasury-oracle
+    ports:
+      - "1521:1521"            # host:container, Oracle listener port
+    environment:
+      ORACLE_PASSWORD: oracle_admin_pw      # password for SYS/SYSTEM admin accounts
+      APP_USER: treasury                    # application schema user, created automatically
+      APP_USER_PASSWORD: treasury_pw        # password of that user
+    volumes:
+      - oracle-data:/opt/oracle/oradata     # persist data across container restarts
+    healthcheck:
+      # Docker marks the container "healthy" only when the DB accepts connections
+      test: ["CMD", "healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  oracle-data:
