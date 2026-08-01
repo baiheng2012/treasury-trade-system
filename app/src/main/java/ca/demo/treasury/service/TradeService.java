@@ -88,11 +88,25 @@ public class TradeService {
         return trade;
     }
 
+
+    /**
+     * Lists trades, optionally filtered by status.
+     *
+     * @param status the status to filter on, or null for all trades
+     */
+    @Transactional(readOnly = true)
+    public List<Trade> listTrades(TradeStatus status) {
+        return status == null ? tradeRepository.findAll() : tradeRepository.findByStatus(status);
+    }
+
     /** Returns the trade with the given reference. */
     @Transactional(readOnly = true)
     public Trade getByRef(String tradeRef) {
         return findByRef(tradeRef);
     }
+
+
+
 
     /** Returns the audit history of a trade, oldest first. */
     @Transactional(readOnly = true)

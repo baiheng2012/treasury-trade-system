@@ -187,6 +187,23 @@ class TradeServiceTest {
         assertThat(valuation).isEqualTo(ValuationCalculator.value(trade));
     }
 
+    @Test
+    void listTradesWithoutFilterReturnsAllTrades() {
+        List<Trade> all = List.of(TradeFixtures.aTBill("TB-S-009"), TradeFixtures.aTBill("TB-S-010"));
+        when(tradeRepository.findAll()).thenReturn(all);
+
+        assertThat(service.listTrades(null)).isEqualTo(all);
+    }
+
+    @Test
+    void listTradesWithStatusFiltersByStatus() {
+        List<Trade> validated = List.of(TradeFixtures.aTBill("TB-S-011"));
+        when(tradeRepository.findByStatus(TradeStatus.VALIDATED)).thenReturn(validated);
+
+        assertThat(service.listTrades(TradeStatus.VALIDATED)).isEqualTo(validated);
+        verify(tradeRepository, never()).findAll();
+    }
+
     // ---------- helpers ----------
 
     private static CreateTradeCommand aCommand(String tradeRef) {
